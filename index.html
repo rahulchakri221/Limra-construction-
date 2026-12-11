@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIMRA Constructions | Premier Architectural & Civil Engineering in Gudur</title>
+  <meta name="description" content="LIMRA Constructions — Trusted residential, commercial, and turnkey civil engineering firm in Gudur, Tirupati District, Andhra Pradesh." />
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#FAF8F5',
+            ivory: '#FFFFFF',
+            sapphire: '#0B2545',
+            royal: '#13315C',
+            amberGold: '#D97706',
+            terracotta: '#EA580C',
+            emeraldTeal: '#0D9488',
+            warmSand: '#F3EFEA',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Cinzel"', 'serif'],
+          },
+          boxShadow: {
+            'luxury': '0 20px 50px -12px rgba(11, 37, 69, 0.12)',
+            'gold-glow': '0 10px 30px -5px rgba(217, 119, 6, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #0B2545;
+      overflow-x: hidden;
+    }
+
+    /* Sunlit Glassmorphism */
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(11, 37, 69, 0.08);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(217, 119, 6, 0.18);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .glass-card:hover {
+      box-shadow: 0 24px 48px -12px rgba(11, 37, 69, 0.16);
+      border-color: rgba(217, 119, 6, 0.45);
+    }
+
+    /* Gradient Text */
+    .text-gradient-gold {
+      background: linear-gradient(135deg, #D97706 0%, #EA580C 50%, #B45309 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .text-gradient-royal {
+      background: linear-gradient(135deg, #0B2545 0%, #13315C 60%, #0D9488 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Hero Canvas */
+    #hero-canvas-container {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: auto;
+    }
+
+    /* Before/After Comparison Slider */
+    .comparison-wrapper {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 1.25rem;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .comparison-before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      border-right: 3px solid #D97706;
+    }
+
+    .comparison-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #D97706, #EA580C);
+      color: #FFFFFF;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 25px rgba(11, 37, 69, 0.35);
+      border: 3px solid #FFFFFF;
+      cursor: ew-resize;
+      z-index: 20;
+    }
+
+    /* Custom Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #D97706, #EA580C);
+      border: 3px solid #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.45);
+    }
+
+    /* Subtle Architectural Grid Pattern */
+    .arch-grid-bg {
+      background-image: 
+        linear-gradient(to right, rgba(11, 37, 69, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(11, 37, 69, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amberGold selection:text-white">
+
+  <!-- Top Info Bar -->
+  <div class="bg-sapphire text-white text-xs py-2.5 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-1.5 text-amber-300 font-medium">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+          Gudur, Tirupati District, Andhra Pradesh
+        </span>
+        <span class="hidden md:flex items-center gap-1.5 text-slate-200">
+          <i data-lucide="clock" class="w-3.5 h-3.5 text-emeraldTeal"></i>
+          Mon – Sat: 9:00 AM – 7:00 PM
+        </span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://maps.app.goo.gl/Wa6W4PoTE6SWxpuCA?g_st=ac" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition flex items-center gap-1">
+          <i data-lucide="navigation" class="w-3.5 h-3.5"></i> Google Maps
+        </a>
+        <a href="https://share.google/OqIEEmQj50skbBGEA" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition flex items-center gap-1">
+          <i data-lucide="award" class="w-3.5 h-3.5"></i> Google Profile
+        </a>
+        <a href="tel:+918143247279" class="font-semibold text-amber-300 hover:underline">
+          +91 81432 47279
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sapphire via-royal to-emeraldTeal flex items-center justify-center text-white shadow-md group-hover:scale-105 transition">
+          <i data-lucide="building-2" class="w-6 h-6 text-amber-300"></i>
+        </div>
+        <div>
+          <span class="font-display text-xl sm:text-2xl font-extrabold tracking-wide text-sapphire block leading-none">
+            LIMRA
+          </span>
+          <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-amberGold block mt-0.5">
+            Constructions
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-sapphire">
+        <a href="#about" class="hover:text-amberGold transition">About Us</a>
+        <a href="#services" class="hover:text-amberGold transition">Services</a>
+        <a href="#transformation" class="hover:text-amberGold transition">3D Blueprint</a>
+        <a href="#projects" class="hover:text-amberGold transition">Projects</a>
+        <a href="#calculator" class="hover:text-amberGold transition">Cost Estimator</a>
+        <a href="#contact" class="hover:text-amberGold transition">Location & Contact</a>
+      </nav>
+
+      <!-- CTA Buttons -->
+      <div class="hidden sm:flex items-center gap-3">
+        <a href="https://wa.me/918143247279?text=Hello%20LIMRA%20Constructions%2C%20I%20would%20like%20to%20discuss%20a%20construction%20project." target="_blank" rel="noopener noreferrer"
+           class="px-4 py-2.5 rounded-xl bg-emeraldTeal/10 text-emeraldTeal hover:bg-emeraldTeal hover:text-white font-bold text-sm transition flex items-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          WhatsApp
+        </a>
+        <a href="#calculator"
+           class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amberGold to-terracotta text-white font-bold text-sm shadow-gold-glow hover:opacity-95 transition flex items-center gap-2">
+          <span>Get Free Estimate</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg text-sapphire hover:bg-warmSand" aria-label="Toggle Menu">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-6 py-5 space-y-4">
+      <a href="#about" class="block font-semibold text-sapphire hover:text-amberGold">About Us</a>
+      <a href="#services" class="block font-semibold text-sapphire hover:text-amberGold">Services</a>
+      <a href="#transformation" class="block font-semibold text-sapphire hover:text-amberGold">Blueprint vs Reality</a>
+      <a href="#projects" class="block font-semibold text-sapphire hover:text-amberGold">Portfolio</a>
+      <a href="#calculator" class="block font-semibold text-sapphire hover:text-amberGold">Cost Estimator</a>
+      <a href="#contact" class="block font-semibold text-sapphire hover:text-amberGold">Location & Contact</a>
+      <div class="pt-3 border-t border-slate-100 flex flex-col gap-2.5">
+        <a href="tel:+918143247279" class="w-full py-2.5 text-center rounded-xl bg-sapphire text-white font-bold text-sm">
+          Call +91 81432 47279
+        </a>
+        <a href="https://maps.app.goo.gl/Wa6W4PoTE6SWxpuCA?g_st=ac" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 text-center rounded-xl bg-amberGold text-white font-bold text-sm">
+          Open Google Maps Location
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3D CINEMATIC SUNLIT HERO SECTION -->
+  <section class="relative min-h-[88vh] flex items-center overflow-hidden bg-gradient-to-br from-[#FFFDF9] via-[#FAF5EC] to-[#EBF3FA]">
+    <!-- Interactive 3D Three.js Canvas -->
+    <div id="hero-canvas-container"></div>
+
+    <!-- Decorative Ambient Glows -->
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-amber-300/25 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 right-0 w-[30rem] h-[30rem] bg-teal-300/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-12 gap-12 items-center pointer-events-none">
+      <!-- Left Hero Content -->
+      <div class="lg:col-span-7 space-y-6 pointer-events-auto">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 border border-amberGold/30 shadow-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-emeraldTeal animate-ping"></span>
+          <span class="text-xs font-bold uppercase tracking-wider text-sapphire">
+            Premier Builders & Civil Engineers • Gudur, AP
+          </span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-sapphire leading-[1.12]">
+          Crafting Landmarks of <span class="text-gradient-gold">Enduring Strength</span> & Sunlit Luxury
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-700 max-w-2xl leading-relaxed font-medium">
+          From bespoke Vastu-compliant luxury residences to commercial complexes and turnkey civil engineering in Gudur, <strong class="text-sapphire">LIMRA Constructions</strong> transforms architectural vision into timeless reality.
+        </p>
+
+        <!-- Primary Action Buttons -->
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#calculator" class="px-7 py-4 rounded-2xl bg-gradient-to-r from-amberGold to-terracotta text-white font-bold text-sm sm:text-base shadow-gold-glow hover:-translate-y-0.5 transition flex items-center gap-2.5">
+            <i data-lucide="calculator" class="w-5 h-5"></i>
+            Calculate Build Cost
+          </a>
+          <a href="https://maps.app.goo.gl/Wa6W4PoTE6SWxpuCA?g_st=ac" target="_blank" rel="noopener noreferrer"
+             class="px-7 py-4 rounded-2xl bg-white text-sapphire border-2 border-sapphire/15 hover:border-sapphire font-bold text-sm sm:text-base shadow-sm hover:-translate-y-0.5 transition flex items-center gap-2.5">
+            <i data-lucide="map-pin" class="w-5 h-5 text-terracotta"></i>
+            Visit Our Office
+          </a>
+        </div>
+
+        <!-- Google Trust Badges -->
+        <div class="pt-6 grid grid-cols-3 gap-4 sm:gap-6 max-w-xl border-t border-sapphire/10">
+          <div>
+            <p class="font-display text-2xl sm:text-3xl font-extrabold text-sapphire">100%</p>
+            <p class="text-xs sm:text-sm text-slate-600 font-medium">Vastu & Quality Compliance</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl sm:text-3xl font-extrabold text-amberGold">Turnkey</p>
+            <p class="text-xs sm:text-sm text-slate-600 font-medium">Plan to Key Handover</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl sm:text-3xl font-extrabold text-emeraldTeal">5.0 ★</p>
+            <a href="https://share.google/OqIEEmQj50skbBGEA" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm text-sapphire underline font-semibold hover:text-amberGold">
+              Verified on Google
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Floating Architectural Card -->
+      <div class="lg:col-span-5 pointer-events-auto">
+        <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-luxury relative overflow-hidden">
+          <div class="absolute top-0 right-0 px-4 py-1.5 bg-gradient-to-r from-sapphire to-royal text-white text-xs font-bold rounded-bl-2xl">
+            Interactive 3D View
+          </div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amberGold flex items-center justify-center">
+              <i data-lucide="compass" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h2 class="font-bold text-lg text-sapphire">LIMRA Design Studio</h2>
+              <p class="text-xs text-slate-500">Drag cursor across hero to rotate 3D tower</p>
+            </div>
+          </div>
+
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"
+               alt="Modern Sunlit Luxury Villa by LIMRA Constructions"
+               class="w-full h-52 object-cover rounded-2xl mb-5 shadow-md" />
+
+          <div class="space-y-3 text-sm">
+            <div class="flex items-center justify-between py-2 border-b border-slate-100">
+              <span class="text-slate-600 font-medium">Primary Location</span>
+              <span class="font-bold text-sapphire">Gudur, Andhra Pradesh</span>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-slate-100">
+              <span class="text-slate-600 font-medium">Direct Consultation</span>
+              <a href="tel:+918143247279" class="font-bold text-terracotta hover:underline">+91 81432 47279</a>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-slate-600 font-medium">Google Business</span>
+              <a href="https://share.google/OqIEEmQj50skbBGEA" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-emeraldTeal hover:underline">
+                View Official Listing <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT & CORE PILLARS -->
+  <section id="about" class="py-20 bg-white arch-grid-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 relative">
+          <div class="grid grid-cols-2 gap-4">
+            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80"
+                 alt="Architectural Blueprint Planning"
+                 class="rounded-3xl h-64 w-full object-cover shadow-lg" />
+            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=700&q=80"
+                 alt="Civil Engineering Supervision"
+                 class="rounded-3xl h-64 w-full object-cover shadow-lg mt-8" />
+          </div>
+          <!-- Floating Experience Badge -->
+          <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 bg-sapphire text-white px-6 py-4 rounded-2xl shadow-xl flex items-center gap-4 border border-amberGold/40 w-max">
+            <div class="w-11 h-11 rounded-xl bg-amberGold flex items-center justify-center text-white font-bold">
+              <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-wider text-amber-300 font-bold">Trusted in Gudur</p>
+              <p class="font-bold text-sm sm:text-base">Grade-A Steel & Certified Cement</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-6 pt-6 lg:pt-0">
+          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-amberGold">
+            Why Choose LIMRA Constructions
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-sapphire leading-tight">
+            Engineering Excellence Rooted in Transparency & Craft
+          </h2>
+          <p class="text-slate-600 leading-relaxed">
+            At <strong class="text-sapphire">LIMRA Constructions</strong>, every foundation is engineered for generations. Serving homeowners and commercial developers across Gudur and Tirupati District, we combine modern structural analysis, 100% Vastu alignment, and transparent milestone billing.
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-2xl bg-alabaster border border-amberGold/20">
+              <div class="w-10 h-10 rounded-xl bg-amber-100 text-amberGold flex items-center justify-center mb-3">
+                <i data-lucide="layers" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-bold text-sapphire mb-1">Turnkey Execution</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Single-point responsibility from municipal approvals and 3D elevation to final interior handover.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-alabaster border border-emeraldTeal/20">
+              <div class="w-10 h-10 rounded-xl bg-teal-100 text-emeraldTeal flex items-center justify-center mb-3">
+                <i data-lucide="file-check-2" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-bold text-sapphire mb-1">Zero Hidden Costs</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Detailed BOQ contracts specifying exact steel, cement, electrical, and sanitary brands upfront.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section id="services" class="py-20 bg-alabaster">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-terracotta">Our Expertise</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-sapphire">
+          Comprehensive Construction & Architectural Solutions
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Tailored civil engineering and design services built around your budget, plot dimensions, and lifestyle.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Service 1 -->
+        <div class="glass-card rounded-3xl p-7 group">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sapphire to-royal text-amber-300 flex items-center justify-center mb-6 group-hover:scale-110 transition">
+            <i data-lucide="home" class="w-7 h-7"></i>
+          </div>
+          <h3 class="text-xl font-bold text-sapphire mb-2.5">Custom Residential Villas</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">
+            Independent duplexes, G+1 & G+2 family homes designed with optimal natural ventilation, sunlight, and Vastu compliance.
+          </p>
+          <span class="text-xs font-bold text-amberGold uppercase tracking-wider flex items-center gap-1">
+            Turnkey & Labour Contracts <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </span>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="glass-card rounded-3xl p-7 group">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amberGold to-terracotta text-white flex items-center justify-center mb-6 group-hover:scale-110 transition">
+            <i data-lucide="building" class="w-7 h-7"></i>
+          </div>
+          <h3 class="text-xl font-bold text-sapphire mb-2.5">Commercial & Retail Complexes</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">
+            High-load RCC commercial buildings, showrooms, clinics, and office spaces engineered for maximum floor efficiency.
+          </p>
+          <span class="text-xs font-bold text-terracotta uppercase tracking-wider flex items-center gap-1">
+            Structural & Facade Works <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </span>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="glass-card rounded-3xl p-7 group">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emeraldTeal to-teal-700 text-white flex items-center justify-center mb-6 group-hover:scale-110 transition">
+            <i data-lucide="pen-tool" class="w-7 h-7"></i>
+          </div>
+          <h3 class="text-xl font-bold text-sapphire mb-2.5">2D Plans & 3D Elevations</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">
+            Photorealistic exterior 3D elevations, structural CAD drawings, and municipal plan approvals before breaking ground.
+          </p>
+          <span class="text-xs font-bold text-emeraldTeal uppercase tracking-wider flex items-center gap-1">
+            Architectural Visualization <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </span>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="glass-card rounded-3xl p-7 group">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-royal to-sapphire text-teal-300 flex items-center justify-center mb-6 group-hover:scale-110 transition">
+            <i data-lucide="sofa" class="w-7 h-7"></i>
+          </div>
+          <h3 class="text-xl font-bold text-sapphire mb-2.5">Luxury Interiors & False Ceiling</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">
+            Modular kitchens, custom teak wood carpentry, designer gypsum false ceilings, and ambient warm LED lighting.
+          </p>
+          <span class="text-xs font-bold text-sapphire uppercase tracking-wider flex items-center gap-1">
+            Bespoke Living Spaces <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </span>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="glass-card rounded-3xl p-7 group">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-terracotta to-amberGold text-white flex items-center justify-center mb-6 group-hover:scale-110 transition">
+            <i data-lucide="hammer" class="w-7 h-7"></i>
+          </div>
+          <h3 class="text-xl font-bold text-sapphire mb-2.5">Renovation & Structural Retrofitting</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">
+            Modernizing existing residences with new elevation facades, waterproofing, flooring upgrades, and floor additions.
+          </p>
+          <span class="text-xs font-bold text-amberGold uppercase tracking-wider flex items-center gap-1">
+            Modern Upgrades <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </span>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="glass-card rounded-3xl p-7 group">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-teal-600 to-emeraldTeal text-white flex items-center justify-center mb-6 group-hover:scale-110 transition">
+            <i data-lucide="hard-hat" class="w-7 h-7"></i>
+          </div>
+          <h3 class="text-xl font-bold text-sapphire mb-2.5">Project Management & Consulting</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">
+            Dedicated site engineers, daily progress updates on WhatsApp, soil testing, and strict curing & quality audits.
+          </p>
+          <span class="text-xs font-bold text-emeraldTeal uppercase tracking-wider flex items-center gap-1">
+            On-Time Delivery <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE BLUEPRINT TO REALITY SLIDER -->
+  <section id="transformation" class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-emeraldTeal">Interactive Preview</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-sapphire">
+          From Structural RCC Frame to Sunlit Residence
+        </h2>
+        <p class="text-slate-600 text-sm">
+          Drag the golden slider handle left or right to compare our raw structural engineering phase with the finished luxury elevation.
+        </p>
+      </div>
+
+      <div id="comparison-box" class="comparison-wrapper h-[340px] sm:h-[480px] shadow-luxury border-4 border-white">
+        <!-- After Image (Completed Luxury Villa) -->
+        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85"
+             alt="Completed Luxury Elevation by LIMRA Constructions"
+             class="w-full h-full object-cover" />
+        <span class="absolute top-4 right-4 bg-sapphire/90 text-white text-xs font-bold px-3.5 py-1.5 rounded-full backdrop-blur-sm">
+          Completed Elevation
+        </span>
+
+        <!-- Before Image (Structural Phase) -->
+        <div id="comparison-before" class="comparison-before">
+          <img src="https://images.unsplash.com/photo-1590644365607-1c5a519a7a37?auto=format&fit=crop&w=1400&q=85"
+               alt="RCC Structural Construction Phase"
+               class="w-full h-full object-cover max-w-none" id="before-img" />
+          <span class="absolute top-4 left-4 bg-amberGold text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow">
+            RCC Structural Phase
+          </span>
+        </div>
+
+        <!-- Draggable Handle -->
+        <div id="comparison-handle" class="comparison-handle" title="Drag to compare">
+          <i data-lucide="chevrons-left-right" class="w-6 h-6"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PORTFOLIO GALLERY -->
+  <section id="projects" class="py-20 bg-warmSand/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-amberGold">Our Portfolio</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-sapphire mt-2">
+            Signature Architectural Works
+          </h2>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap gap-2" id="project-filters">
+          <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl text-xs font-bold bg-sapphire text-white shadow-sm transition">
+            All Projects
+          </button>
+          <button data-filter="residential" class="filter-btn px-5 py-2.5 rounded-xl text-xs font-bold bg-white text-sapphire hover:bg-amberGold hover:text-white transition">
+            Luxury Villas
+          </button>
+          <button data-filter="commercial" class="filter-btn px-5 py-2.5 rounded-xl text-xs font-bold bg-white text-sapphire hover:bg-amberGold hover:text-white transition">
+            Commercial
+          </button>
+          <button data-filter="interiors" class="filter-btn px-5 py-2.5 rounded-xl text-xs font-bold bg-white text-sapphire hover:bg-amberGold hover:text-white transition">
+            Interiors
+          </button>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+        <!-- Project 1 -->
+        <div class="project-card glass-card rounded-3xl overflow-hidden group" data-category="residential">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80"
+                 alt="Sunlit Duplex Villa"
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 text-sapphire text-xs font-bold shadow">
+              Residential Villa
+            </span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-sapphire">The Golden Courtyard Duplex</h3>
+            <p class="text-xs text-slate-500 mt-1 flex items-center gap-1">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amberGold"></i> Gudur • 3,200 Sq.Ft • G+1
+            </p>
+            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+              East-facing Vastu residence featuring warm travertine cladding, double-height living area, and landscaped terrace.
+            </p>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card glass-card rounded-3xl overflow-hidden group" data-category="commercial">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80"
+                 alt="Commercial Business Hub"
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-sapphire text-white text-xs font-bold shadow">
+              Commercial Complex
+            </span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-sapphire">LIMRA Sapphire Business Square</h3>
+            <p class="text-xs text-slate-500 mt-1 flex items-center gap-1">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emeraldTeal"></i> Main Road, Gudur • 8,500 Sq.Ft
+            </p>
+            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+              Multi-level retail and corporate office complex with toughened solar-control glazing and basement parking.
+            </p>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card glass-card rounded-3xl overflow-hidden group" data-category="interiors">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80"
+                 alt="Bespoke Living Interiors"
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-amberGold text-white text-xs font-bold shadow">
+              Luxury Interiors
+            </span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-sapphire">Ivory & Teakwood Residence Interior</h3>
+            <p class="text-xs text-slate-500 mt-1 flex items-center gap-1">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-terracotta"></i> Tirupati District • 2,400 Sq.Ft
+            </p>
+            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+              Bespoke Italian marble flooring, recessed cove lighting, and custom Burma teak woodwork.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE CONSTRUCTION COST ESTIMATOR -->
+  <section id="calculator" class="py-20 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-gradient-to-br from-sapphire via-royal to-[#163B6B] text-white p-8 sm:p-12 shadow-luxury relative overflow-hidden">
+        <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-amberGold/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="grid lg:grid-cols-12 gap-10 items-center relative z-10">
+          <div class="lg:col-span-7 space-y-6">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-amberGold/20 text-amber-300 text-xs font-bold uppercase tracking-wider">
+              Instant Budget Planner
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold">
+              Estimate Your Construction Cost
+            </h2>
+            <p class="text-slate-200 text-sm">
+              Select your built-up area and preferred specification package to get an approximate turnkey estimate in Andhra Pradesh.
+            </p>
+
+            <!-- Area Slider -->
+            <div class="space-y-2">
+              <div class="flex justify-between text-sm font-bold">
+                <span>Built-Up Area (Sq.Ft)</span>
+                <span id="area-display" class="text-amber-300 text-lg">1,800 Sq.Ft</span>
+              </div>
+              <input type="range" id="area-slider" min="800" max="10000" step="100" value="1800" />
+              <div class="flex justify-between text-[11px] text-slate-300">
+                <span>800 Sq.Ft</span>
+                <span>5,000 Sq.Ft</span>
+                <span>10,000 Sq.Ft</span>
+              </div>
+            </div>
+
+            <!-- Package Selection -->
+            <div class="grid grid-cols-3 gap-3 pt-2">
+              <button type="button" data-rate="1850" class="pkg-btn p-3 rounded-2xl border border-white/20 bg-white/10 text-left hover:border-amber-300 transition">
+                <p class="text-xs font-bold text-amber-300">Standard</p>
+                <p class="text-sm font-extrabold mt-0.5">~₹1,850/sft</p>
+              </button>
+              <button type="button" data-rate="2250" class="pkg-btn active p-3 rounded-2xl border-2 border-amberGold bg-amberGold/20 text-left transition">
+                <p class="text-xs font-bold text-amber-300">Premium</p>
+                <p class="text-sm font-extrabold mt-0.5">~₹2,250/sft</p>
+              </button>
+              <button type="button" data-rate="2750" class="pkg-btn p-3 rounded-2xl border border-white/20 bg-white/10 text-left hover:border-amber-300 transition">
+                <p class="text-xs font-bold text-amber-300">Royal Luxury</p>
+                <p class="text-sm font-extrabold mt-0.5">~₹2,750/sft</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Estimate Result Card -->
+          <div class="lg:col-span-5 bg-white text-sapphire rounded-3xl p-7 shadow-xl space-y-5">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Approximate Turnkey Budget</p>
+              <p id="total-cost-display" class="font-display text-3xl sm:text-4xl font-extrabold text-sapphire mt-1">
+                ₹40.50 Lakhs
+              </p>
+              <p class="text-[11px] text-slate-500 mt-1">
+                *Indicative estimate. Final BOQ varies by soil condition, elevation design & material selection.
+              </p>
+            </div>
+
+            <div class="space-y-2 text-xs border-t border-slate-100 pt-4">
+              <div class="flex justify-between">
+                <span class="text-slate-600">Estimated Timeline</span>
+                <span id="timeline-display" class="font-bold text-emeraldTeal">~7 – 9 Months</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-600">2D Vastu Plan & 3D Elevation</span>
+                <span class="font-bold text-amberGold">Included</span>
+              </div>
+            </div>
+
+            <a id="whatsapp-estimate-btn"
+               href="https://wa.me/918143247279?text=Hello%20LIMRA%20Constructions%2C%20I%20estimated%20a%201800%20Sq.Ft%20project%20(~%E2%82%B940.50%20Lakhs).%20Please%20share%20details."
+               target="_blank" rel="noopener noreferrer"
+               class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-amberGold to-terracotta text-white font-bold text-sm shadow-gold-glow hover:opacity-95 transition flex items-center justify-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              Send Estimate on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION, GOOGLE MAPS & CONTACT SECTION -->
+  <section id="contact" class="py-20 bg-alabaster border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-stretch">
+        <!-- Contact Details -->
+        <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-terracotta">Connect With Us</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-sapphire">
+              Start Your Dream Project in Gudur
+            </h2>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Visit our office in Gudur or reach out directly via phone or WhatsApp for a free site inspection and consultation.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <div class="glass-card p-5 rounded-2xl flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-amber-100 text-amberGold flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-sapphire text-sm">Office Location</h3>
+                <p class="text-xs text-slate-600 mt-1">LIMRA Constructions, Gudur, Tirupati District, Andhra Pradesh</p>
+                <a href="https://maps.app.goo.gl/Wa6W4PoTE6SWxpuCA?g_st=ac" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1 text-xs font-bold text-terracotta mt-2 hover:underline">
+                  Get Directions on Google Maps <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="glass-card p-5 rounded-2xl flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-teal-100 text-emeraldTeal flex items-center justify-center shrink-0">
+                <i data-lucide="phone-call" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-sapphire text-sm">Call or WhatsApp</h3>
+                <a href="tel:+918143247279" class="text-base font-extrabold text-sapphire hover:text-amberGold block mt-0.5">
+                  +91 81432 47279
+                </a>
+                <a href="https://share.google/OqIEEmQj50skbBGEA" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1 text-xs font-bold text-emeraldTeal mt-1.5 hover:underline">
+                  View Google Business Profile <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Consultation Form -->
+          <form id="inquiry-form" class="glass-card p-6 rounded-3xl space-y-4">
+            <h3 class="font-bold text-sapphire text-base">Request a Free Callback</h3>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <input type="text" id="client-name" required placeholder="Your Full Name"
+                     class="w-full px-4 py-3 rounded-xl bg-alabaster border border-slate-200 text-sm focus:outline-none focus:border-amberGold" />
+              <input type="tel" id="client-phone" required placeholder="Phone / WhatsApp Number"
+                     class="w-full px-4 py-3 rounded-xl bg-alabaster border border-slate-200 text-sm focus:outline-none focus:border-amberGold" />
+            </div>
+            <select id="project-type" class="w-full px-4 py-3 rounded-xl bg-alabaster border border-slate-200 text-sm focus:outline-none focus:border-amberGold">
+              <option value="Residential Villa Construction">Residential Villa Construction</option>
+              <option value="Commercial Building">Commercial Building</option>
+              <option value="2D Plan & 3D Elevation">2D Plan & 3D Elevation</option>
+              <option value="Interior Design & Renovation">Interior Design & Renovation</option>
+            </select>
+            <button type="submit"
+                    class="w-full py-3.5 rounded-xl bg-sapphire hover:bg-royal text-white font-bold text-sm transition flex items-center justify-center gap-2">
+              <i data-lucide="message-square" class="w-4 h-4 text-amber-300"></i>
+              Book Free Consultation via WhatsApp
+            </button>
+          </form>
+        </div>
+
+        <!-- Google Maps Interactive Card -->
+        <div class="lg:col-span-7 flex flex-col">
+          <div class="glass-card rounded-3xl p-4 h-full flex flex-col justify-between shadow-luxury">
+            <div class="relative w-full h-[380px] lg:h-full min-h-[380px] rounded-2xl overflow-hidden bg-slate-100">
+              <iframe
+                title="LIMRA Constructions Gudur Map"
+                src="https://www.google.com/maps?q=LIMRA+Constructions+Gudur+Andhra+Pradesh&output=embed"
+                class="w-full h-full border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+            <div class="pt-4 px-2 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2 text-xs font-semibold text-sapphire">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emeraldTeal"></i>
+                Verified Location on Google Maps
+              </div>
+              <div class="flex items-center gap-3">
+                <a href="https://share.google/OqIEEmQj50skbBGEA" target="_blank" rel="noopener noreferrer"
+                   class="px-4 py-2 rounded-xl bg-warmSand text-sapphire hover:bg-amberGold hover:text-white text-xs font-bold transition">
+                  Google Business Link
+                </a>
+                <a href="https://maps.app.goo.gl/Wa6W4PoTE6SWxpuCA?g_st=ac" target="_blank" rel="noopener noreferrer"
+                   class="px-4 py-2 rounded-xl bg-sapphire text-white hover:bg-royal text-xs font-bold transition flex items-center gap-1.5">
+                  <i data-lucide="navigation" class="w-3.5 h-3.5 text-amber-300"></i> Open Exact Pin
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-sapphire text-white pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-amberGold flex items-center justify-center text-white">
+              <i data-lucide="building-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="font-display text-xl font-extrabold tracking-wide block leading-none">LIMRA</span>
+              <span class="text-[10px] uppercase tracking-[0.22em] text-amber-300 font-bold">Constructions</span>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed max-w-sm">
+            Building enduring residential and commercial landmarks across Gudur and Tirupati District with integrity, modern engineering, and timeless architectural aesthetics.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-sm uppercase tracking-wider text-amber-300 mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-xs text-slate-300">
+            <li><a href="#about" class="hover:text-white transition">About LIMRA Constructions</a></li>
+            <li><a href="#services" class="hover:text-white transition">Civil & Architectural Services</a></li>
+            <li><a href="#projects" class="hover:text-white transition">Featured Projects</a></li>
+            <li><a href="#calculator" class="hover:text-white transition">Construction Cost Calculator</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-sm uppercase tracking-wider text-amber-300 mb-4">Official Links</h4>
+          <ul class="space-y-2.5 text-xs text-slate-300">
+            <li>
+              <a href="https://maps.app.goo.gl/Wa6W4PoTE6SWxpuCA?g_st=ac" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-300"></i> Google Maps Exact Pin
+              </a>
+            </li>
+            <li>
+              <a href="https://share.google/OqIEEmQj50skbBGEA" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition flex items-center gap-1.5">
+                <i data-lucide="award" class="w-3.5 h-3.5 text-emeraldTeal"></i> Google Share Profile
+              </a>
+            </li>
+            <li>
+              <a href="tel:+918143247279" class="hover:text-amber-300 transition flex items-center gap-1.5">
+                <i data-lucide="phone" class="w-3.5 h-3.5 text-amber-300"></i> +91 81432 47279
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <p>© <span id="year"></span> LIMRA Constructions, Gudur. All Rights Reserved.</p>
+        <p>Designed & Developed by <span class="text-amber-300 font-semibold">CHAKRI CREATIVE WORKS</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/918143247279?text=Hello%20LIMRA%20Constructions%2C%20I%20visited%20your%20website%20and%20want%20to%20enquire%20about%20a%20project."
+     target="_blank" rel="noopener noreferrer"
+     aria-label="Chat on WhatsApp"
+     class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#25D366] text-white shadow-xl flex items-center justify-center hover:scale-110 transition">
+    <i data-lucide="message-circle" class="w-7 h-7"></i>
+  </a>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // ---------------------------------------------------------
+    // 1. THREE.JS SUNLIT 3D ARCHITECTURAL MONUMENT HERO
+    // ---------------------------------------------------------
+    (function initThreeHero() {
+      const container = document.getElementById('hero-canvas-container');
+      if (!container || typeof THREE === 'undefined') return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+      camera.position.set(14, 11, 20);
+      camera.lookAt(0, 3, 0);
+
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      // Sunlit Daylight Lighting
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
+      scene.add(ambientLight);
+
+      const sunLight = new THREE.DirectionalLight(0xFFF3D6, 1.3);
+      sunLight.position.set(15, 25, 18);
+      scene.add(sunLight);
+
+      const rimLight = new THREE.DirectionalLight(0x0D9488, 0.5);
+      rimLight.position.set(-15, 10, -10);
+      scene.add(rimLight);
+
+      // Architectural Tower Group
+      const towerGroup = new THREE.Group();
+      towerGroup.position.set(4.5, -2.5, -2);
+      scene.add(towerGroup);
+
+      // Materials (Ivory Concrete, Royal Sapphire Glass, Sunset Amber Gold Trim)
+      const ivoryMat = new THREE.MeshStandardMaterial({
+        color: 0xFFFFFF,
+        roughness: 0.35,
+        metalness: 0.1
+      });
+      const glassMat = new THREE.MeshStandardMaterial({
+        color: 0x13315C,
+        roughness: 0.15,
+        metalness: 0.75,
+        transparent: true,
+        opacity: 0.85
+      });
+      const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xD97706,
+        roughness: 0.25,
+        metalness: 0.85
+      });
+
+      // Base Plinth
+      const plinth = new THREE.Mesh(new THREE.BoxGeometry(7.5, 0.6, 7.5), goldMat);
+      plinth.position.y = 0.3;
+      towerGroup.add(plinth);
+
+      // Stacked Architectural Tiers
+      const tiers = [
+        { w: 5.6, h: 2.8, d: 5.6, y: 2.0 },
+        { w: 4.8, h: 3.0, d: 4.8, y: 4.9 },
+        { w: 3.8, h: 3.2, d: 3.8, y: 8.0 },
+        { w: 2.6, h: 2.4, d: 2.6, y: 10.8 }
+      ];
+
+      tiers.forEach((t) => {
+        // Core glass body
+        const core = new THREE.Mesh(new THREE.BoxGeometry(t.w * 0.9, t.h, t.d * 0.9), glassMat);
+        core.position.y = t.y;
+        towerGroup.add(core);
+
+        // Ivory slab roof overhang
+        const slab = new THREE.Mesh(new THREE.BoxGeometry(t.w + 0.4, 0.28, t.d + 0.4), ivoryMat);
+        slab.position.y = t.y + t.h / 2;
+        towerGroup.add(slab);
+
+        // Golden trim band
+        const trim = new THREE.Mesh(new THREE.BoxGeometry(t.w + 0.46, 0.1, t.d + 0.46), goldMat);
+        trim.position.y = t.y + t.h / 2 + 0.16;
+        towerGroup.add(trim);
+      });
+
+      // Spire
+      const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.18, 2.4, 8), goldMat);
+      spire.position.y = 13.2;
+      towerGroup.add(spire);
+
+      // Floating Golden Sunbeam Particles
+      const particleCount = 140;
+      const particleGeo = new THREE.BufferGeometry();
+      const positions = new Float32Array(particleCount * 3);
+      for (let i = 0; i < particleCount * 3; i += 3) {
+        positions[i] = (Math.random() - 0.5) * 28;
+        positions[i + 1] = Math.random() * 16 - 2;
+        positions[i + 2] = (Math.random() - 0.5) * 24;
+      }
+      particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const particleMat = new THREE.PointsMaterial({
+        color: 0xD97706,
+        size: 0.16,
+        transparent: true,
+        opacity: 0.65
+      });
+      const particles = new THREE.Points(particleGeo, particleMat);
+      scene.add(particles);
+
+      // Interactive Mouse Rotation
+      let targetRotY = -0.45;
+      let targetRotX = 0.05;
+      window.addEventListener('mousemove', (e) => {
+        const nx = (e.clientX / window.innerWidth) * 2 - 1;
+        const ny = (e.clientY / window.innerHeight) * 2 - 1;
+        targetRotY = -0.45 + nx * 0.45;
+        targetRotX = 0.05 + ny * 0.12;
+      });
+
+      window.addEventListener('resize', () => {
+        if (!container) return;
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        towerGroup.rotation.y += (targetRotY - towerGroup.rotation.y) * 0.05;
+        towerGroup.rotation.x += (targetRotX - towerGroup.rotation.x) * 0.05;
+        particles.rotation.y += 0.0012;
+        renderer.render(scene, camera);
+      }
+      animate();
+    })();
+
+    // ---------------------------------------------------------
+    // 2. BEFORE / AFTER COMPARISON SLIDER
+    // ---------------------------------------------------------
+    (function initComparisonSlider() {
+      const box = document.getElementById('comparison-box');
+      const beforeWrap = document.getElementById('comparison-before');
+      const beforeImg = document.getElementById('before-img');
+      const handle = document.getElementById('comparison-handle');
+      if (!box || !beforeWrap || !handle) return;
+
+      let dragging = false;
+
+      function syncBeforeImageWidth() {
+        beforeImg.style.width = box.offsetWidth + 'px';
+      }
+      syncBeforeImageWidth();
+      window.addEventListener('resize', syncBeforeImageWidth);
+
+      function updateSlider(clientX) {
+        const rect = box.getBoundingClientRect();
+        let x = clientX - rect.left;
+        x = Math.max(0, Math.min(x, rect.width));
+        const percent = (x / rect.width) * 100;
+        beforeWrap.style.width = percent + '%';
+        handle.style.left = percent + '%';
+      }
+
+      handle.addEventListener('mousedown', () => (dragging = true));
+      window.addEventListener('mouseup', () => (dragging = false));
+      window.addEventListener('mousemove', (e) => {
+        if (dragging) updateSlider(e.clientX);
+      });
+
+      handle.addEventListener('touchstart', () => (dragging = true), { passive: true });
+      window.addEventListener('touchend', () => (dragging = false));
+      window.addEventListener('touchmove', (e) => {
+        if (dragging && e.touches[0]) updateSlider(e.touches[0].clientX);
+      }, { passive: true });
+
+      box.addEventListener('click', (e) => updateSlider(e.clientX));
+    })();
+
+    // ---------------------------------------------------------
+    // 3. PORTFOLIO FILTERING
+    // ---------------------------------------------------------
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => {
+          b.classList.remove('bg-sapphire', 'text-white');
+          b.classList.add('bg-white', 'text-sapphire');
+        });
+        btn.classList.remove('bg-white', 'text-sapphire');
+        btn.classList.add('bg-sapphire', 'text-white');
+
+        const filter = btn.getAttribute('data-filter');
+        projectCards.forEach((card) => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // ---------------------------------------------------------
+    // 4. INTERACTIVE COST ESTIMATOR
+    // ---------------------------------------------------------
+    const areaSlider = document.getElementById('area-slider');
+    const areaDisplay = document.getElementById('area-display');
+    const totalCostDisplay = document.getElementById('total-cost-display');
+    const timelineDisplay = document.getElementById('timeline-display');
+    const whatsappEstimateBtn = document.getElementById('whatsapp-estimate-btn');
+    const pkgBtns = document.querySelectorAll('.pkg-btn');
+
+    let selectedRate = 2250;
+
+    function recalculateEstimate() {
+      const area = parseInt(areaSlider.value, 10);
+      areaDisplay.textContent = area.toLocaleString('en-IN') + ' Sq.Ft';
+
+      const totalRupees = area * selectedRate;
+      const lakhs = (totalRupees / 100000).toFixed(2);
+      totalCostDisplay.textContent = '₹' + lakhs + ' Lakhs';
+
+      const monthsMin = Math.max(5, Math.round(area / 300));
+      const monthsMax = monthsMin + 2;
+      timelineDisplay.textContent = `~${monthsMin} – ${monthsMax} Months`;
+
+      const msg = encodeURIComponent(
+        `Hello LIMRA Constructions, I estimated a ${area.toLocaleString('en-IN')} Sq.Ft project (~₹${lakhs} Lakhs). Please share a detailed quote.`
+      );
+      whatsappEstimateBtn.href = `https://wa.me/918143247279?text=${msg}`;
+    }
+
+    areaSlider.addEventListener('input', recalculateEstimate);
+
+    pkgBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pkgBtns.forEach((b) => {
+          b.classList.remove('border-2', 'border-amberGold', 'bg-amberGold/20');
+          b.classList.add('border', 'border-white/20', 'bg-white/10');
+        });
+        btn.classList.remove('border', 'border-white/20', 'bg-white/10');
+        btn.classList.add('border-2', 'border-amberGold', 'bg-amberGold/20');
+
+        selectedRate = parseInt(btn.getAttribute('data-rate'), 10);
+        recalculateEstimate();
+      });
+    });
+
+    // ---------------------------------------------------------
+    // 5. WHATSAPP CALLBACK FORM
+    // ---------------------------------------------------------
+    document.getElementById('inquiry-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('client-name').value.trim();
+      const phone = document.getElementById('client-phone').value.trim();
+      const type = document.getElementById('project-type').value;
+
+      const text = encodeURIComponent(
+        `Hello LIMRA Constructions,\nName: ${name}\nPhone: ${phone}\nProject Type: ${type}\nPlease contact me for a free site consultation.`
+      );
+      window.open(`https://wa.me/918143247279?text=${text}`, '_blank');
+    });
+  </script>
+</body>
+</html>
